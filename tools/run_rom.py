@@ -28,7 +28,7 @@ def main():
     ap.add_argument("--split", action="append", default=[])
     ap.add_argument("--dump", default="ROOMZP", help="a symbol: print 48 bytes of zero page from it at the end")
     ap.add_argument("presses", nargs="*")
-    a = ap.parse_args()
+    a = ap.parse_intermixed_args()         # presses may come after the options
     presses = {}
     for p in a.presses:
         b, f = p.split("@")
