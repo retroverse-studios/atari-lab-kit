@@ -22,13 +22,27 @@ def main():
     lab.frames(40)
     r.append((lab.text(0, G) == "    LAB KIT EXAMPLE     ", f"the menu's title: {lab.text(0, G)!r}"))
     r.append((lab.text(24, G).startswith("> HELLO") and lab.text(32, G).startswith("  BARS"),
-              f"two rooms, the first chosen: {lab.text(24, G).rstrip()!r}, {lab.text(32, G).rstrip()!r}"))
+              f"the first page, the first entry chosen: {lab.text(24, G).rstrip()!r}, {lab.text(32, G).rstrip()!r}"))
+    r.append((lab.text(8, G) == "UP OR DOWN   PAGE 1 OF 2", f"the hint and the page: {lab.text(8, G)!r}"))
     lab.press("D")
     lab.frames(20)
     r.append((lab.text(24, G).startswith("  HELLO") and lab.text(32, G).startswith("> BARS"), "down moves the mark to the second"))
+    for _ in range(3):
+        lab.press("D")
+    lab.frames(30)
+    r.append((lab.z("msel") == 4 and lab.text(8, G) == "UP OR DOWN   PAGE 2 OF 2"
+              and lab.text(24, G).startswith("> HELLO ON PAGE TWO") and lab.text(32, G).startswith("  BARS ON PAGE TWO")
+              and lab.text(40, G).strip() == "" and lab.text(48, G).strip() == "",
+              f"down past the fourth turns the page: {lab.text(8, G)!r}, {lab.text(24, G).rstrip()!r}, and two blank lines"))
+    lab.press("D"); lab.press("D")
+    lab.frames(30)
+    r.append((lab.z("msel") == 0 and lab.text(8, G) == "UP OR DOWN   PAGE 1 OF 2" and lab.text(24, G).startswith("> HELLO  "),
+              "and past the last goes round to the first, on page 1"))
+    lab.press("U")
+    lab.frames(30)
+    r.append((lab.z("msel") == 5 and lab.text(32, G).startswith("> BARS ON PAGE TWO"), "up from the first goes to the last"))
     lab.press("D")
-    lab.frames(20)
-    r.append((lab.z("msel") == 0, "and down again goes round to the first"))
+    lab.frames(30)
 
     lab.press(fire=True)                    # into Hello: its help page
     lab.frames(40)

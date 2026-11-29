@@ -13,7 +13,7 @@ SL_BARS         = 4
 
         include "kit_defs.inc"
 
-NITEMS          = 2             ; rooms on the menu, 1 to 4
+NITEMS          = 6             ; entries on the menu, 1 to 36, four to a page
 ROOM_HELLO      = 1             ; room numbers: the order of the tables in cart_rooms.inc
 ROOM_BARS       = 2
 HELP_HELLO      = 0             ; help page numbers: the order in help.inc
