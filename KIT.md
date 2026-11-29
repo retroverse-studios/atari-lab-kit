@@ -117,6 +117,12 @@ All of them use X, Y and A. None checks its arguments: a column past 95 or a row
 
 The 6507 cannot multiply. The kit's multiply is `MulQS`: `mw` (signed 16-bit) times `mb` (0 to 255), the exact 24-bit product in `r0 r1 r2`, about 119 cycles, from 2K of tables. `MulSSigned` takes a signed `mb`. `MulSA` is the slow one without tables. `mw` and `mb` are left as they were.
 
+## Sound
+
+The kit makes none, and leaves the six sound registers to the room: `AUDC0`, `AUDF0`, `AUDV0` and the same for channel 1. A room writes them from its work. A sound lasts until its volume is set to 0, so every sound needs a count of its own.
+
+The kit sets both volumes to 0 whenever a room starts, so a note cannot hang on into the menu when SELECT is pressed in the middle of one.
+
 ## A kernel of your own
 
 A room that needs colour, or blocks, or sprites, can draw the top 64 rows itself and leave the two lines of text to the kit. Give it a kernel in `RoomKernLo/Hi` (`<(MyKernel-1)`, `>(MyKernel-1)`; 0 and 0 for the kit's picture).
@@ -157,7 +163,7 @@ The 6507 model (`tools/vcs.py`) draws nothing and does not model paddles. For pi
 | Missing | So |
 |---|---|
 | Room data in cartridge RAM | A room has 86 bytes of its own and no more. 31 RAM banks sit unused |
-| Sound | Silent |
+| A sound driver | A room writes the sound registers itself: "Sound", above |
 | Paddles, SaveKey, AtariVox | Joystick only |
 | A colour picture | One colour, unless a room brings a kernel of its own |
 

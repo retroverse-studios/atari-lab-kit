@@ -2,6 +2,12 @@
 
 Newest first. Each entry says what a cartridge must do when it copies this kit in.
 
+## 2026-11-29: quiet when a room starts
+
+The kit sets `AUDV0` and `AUDV1` to 0 whenever a room starts, the menu included. A room may now make sound by writing the sound registers from its work, and SELECT in the middle of a note leaves no drone behind. `KIT.md`, "Sound". Six bytes of the fixed slice.
+
+A cartridge has nothing to change.
+
 ## 2026-11-29: the menu has pages
 
 Four rooms to a page, up to 36 rooms. Going down past the fourth turns the page, and line 1 shows `PAGE 1 OF 3` when there is more than one. `NITEMS` may now be 1 to 36.
