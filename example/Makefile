@@ -1,0 +1,36 @@
+# The kit's example cartridge, and the pattern for a real one.
+# `make` builds it; `make test` checks it in the cycle-exact 6507.
+# A real cartridge keeps a copy of the kit in kit/ (see ../tools/vendor.py)
+# and sets KIT := kit.
+
+NAME     := example
+KIT      ?= ..
+ROM      := build/$(NAME).bin
+GEN      := build/gen
+DASM_INC := $(shell dirname $$(dirname $$(readlink -f $$(which dasm))))/machines/atari2600
+PY       := python3
+SRC      := $(wildcard src/*.asm src/*.inc src/rooms/*.inc $(KIT)/src/*.inc)
+TABLES   := $(GEN)/font.inc $(GEN)/dither.inc $(GEN)/squares.inc
+SLICES   := 16
+
+all: $(ROM)
+
+$(GEN)/font.inc: $(KIT)/tools/make_font.py
+	@mkdir -p $(GEN)
+	$(PY) $(KIT)/tools/make_font.py $@
+$(GEN)/dither.inc: $(KIT)/tools/make_dither.py
+	@mkdir -p $(GEN)
+	$(PY) $(KIT)/tools/make_dither.py $@
+$(GEN)/squares.inc: $(KIT)/tools/make_squares.py
+	@mkdir -p $(GEN)
+	$(PY) $(KIT)/tools/make_squares.py $@
+
+# The ROM must be exactly SLICES x 2K.
+$(ROM): $(SRC) $(TABLES)
+	dasm src/main.asm -Isrc -I$(KIT)/src -I$(GEN) -I$(DASM_INC) -f3 -v0 -o$@ -lbuild/$(NAME).lst -sbuild/$(NAME).sym
+	@size=$$(wc -c < $@); want=$$(( $(SLICES) * 2048 )); if [ $$size -ne $$want ]; then echo "FAIL: ROM is $$size bytes, not $$want"; exit 1; fi
+
+test: $(ROM)
+	$(PY) tests/test_example.py
+
+.PHONY: all test
