@@ -2,6 +2,12 @@
 
 Newest first. Each entry says what a cartridge must do when it copies this kit in.
 
+## 2026-11-30: the multiply and the shaded squares may be left out
+
+A cartridge may define `KIT_NO_MULTIPLY`, and the multiply is left out of the fixed slice and needs no `SL_SQUARES` slice, or `KIT_NO_CELLS`, and `DrawCell` and its table of shades are left out. Asked for by Hands-on Algorithms Lab, which uses neither and needed the fixed slice for both kernels and a display switch. `KIT.md`, "Room for more rooms". Tested by `make -C example test-lean`.
+
+A cartridge has nothing to change: without them the kit builds byte for byte as before.
+
 ## 2026-11-30: scanlines or flicker, chosen while it runs
 
 A cartridge may define `KIT_DISPLAY_SWITCH`: the kit then has both kernels, and a zero-page variable `flicker` chooses between them each frame, 0 (power on) for scanlines. Asked for by Phosphor Deep, for an options page. `KIT.md`, "Scanlines, not flicker". About 160 bytes of the fixed slice. Tested by `make -C example test-display-switch`.

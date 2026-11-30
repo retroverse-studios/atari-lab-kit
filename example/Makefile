@@ -63,4 +63,11 @@ test-display-switch:
 	$(MAKE) $(ROM)
 	$(PY) tests/test_scanlines.py $(ROM) build/switch.bin
 
-.PHONY: all test test-roomtab test-scanlines test-display-switch
+# The same cartridge without the multiply and the shaded squares, which it
+# does not use: KIT.md, "Room for more rooms".
+test-lean:
+	rm -f $(ROM)
+	$(MAKE) test DFLAGS="-DKIT_NO_MULTIPLY -DKIT_NO_CELLS"
+	rm -f $(ROM)
+
+.PHONY: all test test-roomtab test-scanlines test-display-switch test-lean

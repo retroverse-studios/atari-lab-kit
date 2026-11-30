@@ -579,7 +579,8 @@ PutPair lda tcol
         rts
 
 ; DrawCell: A = shade 0-16, X = column 0-11, Y = row 0-7 of the 12 by 8
-; map of 8 by 8 squares in picture rows 0-63.
+; map of 8 by 8 squares in picture rows 0-63. Left out with KIT_NO_CELLS.
+    IFNCONST KIT_NO_CELLS
         SUBROUTINE
 DrawCell
         asl
@@ -611,10 +612,17 @@ DrawCell
         lda curslice
         sta $3F
         rts
+    ENDIF
 
+; The multiply, left out with KIT_NO_MULTIPLY; then the cartridge needs no
+; SL_SQUARES slice either.
+    IFNCONST KIT_NO_MULTIPLY
         include "mul.inc"
+    ENDIF
         include "font.inc"
+    IFNCONST KIT_NO_CELLS
         include "dither.inc"
+    ENDIF
 
 PlaceP0 .byte $40,$C0           ; the fine shift for each frame: even, odd
 PlaceP1 .byte $30,$B0

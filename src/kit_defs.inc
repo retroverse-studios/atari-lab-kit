@@ -27,7 +27,9 @@
         include "vcs.h"
         include "kit_macros.inc"
 
+    IFNCONST KIT_NO_MULTIPLY
 SQ_SLICE        = SL_SQUARES    ; tells mul.inc to switch the tables in
+    ENDIF
 
 ; The picture's kernels (KIT.md, "Scanlines, not flicker"): flicker by
 ; default, scanlines with KIT_SCANLINES, both with KIT_DISPLAY_SWITCH, when
