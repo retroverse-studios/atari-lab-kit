@@ -51,4 +51,16 @@ test-scanlines:
 	$(MAKE) $(ROM)
 	$(PY) tests/test_scanlines.py $(ROM) build/scanlines.bin
 
-.PHONY: all test test-roomtab test-scanlines
+# Both kernels, chosen while it runs by the variable flicker: the example's
+# test, the switch itself, and its screens (scanlines at power on) against
+# the flicker build's.
+test-display-switch:
+	rm -f $(ROM)
+	$(MAKE) test DFLAGS=-DKIT_DISPLAY_SWITCH
+	$(PY) tests/test_switch.py
+	cp $(ROM) build/switch.bin
+	rm -f $(ROM)
+	$(MAKE) $(ROM)
+	$(PY) tests/test_scanlines.py $(ROM) build/switch.bin
+
+.PHONY: all test test-roomtab test-scanlines test-display-switch
