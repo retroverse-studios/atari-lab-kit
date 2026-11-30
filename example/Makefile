@@ -40,4 +40,15 @@ test-roomtab:
 	$(MAKE) test DFLAGS=-DROOMTAB_SLICE=0
 	rm -f $(ROM)
 
-.PHONY: all test test-roomtab
+# The same cartridge with the scanline picture, which does not flicker:
+# KIT.md, "Scanlines, not flicker". Its test, then its screen against the
+# flicker kernel's, dot for dot.
+test-scanlines:
+	rm -f $(ROM)
+	$(MAKE) test DFLAGS=-DKIT_SCANLINES
+	cp $(ROM) build/scanlines.bin
+	rm -f $(ROM)
+	$(MAKE) $(ROM)
+	$(PY) tests/test_scanlines.py $(ROM) build/scanlines.bin
+
+.PHONY: all test test-roomtab test-scanlines

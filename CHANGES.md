@@ -2,6 +2,12 @@
 
 Newest first. Each entry says what a cartridge must do when it copies this kit in.
 
+## 2026-11-30: scanlines, not flicker
+
+A cartridge may define `KIT_SCANLINES`, and its picture is drawn on every frame, the even strips on each row's top scanline and the odd strips on its bottom one, instead of half the strips a frame at 30 Hz. Asked for by Phosphor Deep, whose text screen flickered. `KIT.md`, "Scanlines, not flicker". Tested by `make -C example test-scanlines`: the example's test on a scanline build, and its screens against the flicker build's, dot for dot.
+
+A cartridge has nothing to change: without `KIT_SCANLINES` the kit builds byte for byte as before. A cartridge that opts in must not rely on the missiles keeping their place through the kit's picture.
+
 ## 2026-11-30: the table of rooms may leave the fixed slice
 
 A cartridge may define `ROOMTAB_SLICE` and include `cart_rooms.inc` in that slice itself, and then its rooms cost no fixed slice: each was 7 bytes there. Asked for by Hands-on AI Lab, which had 16 bytes left and about 20 rooms still to build. `KIT.md`, "Room for more rooms". The example is tested both ways (`make -C example test-roomtab`).
