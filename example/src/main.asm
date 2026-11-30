@@ -40,6 +40,9 @@ ZPEND   = HELLOZP_END           ; the deepest block, for the tests' stack check
         org SL_MENU * $800
         rorg $F000
         include "kit_menu.inc"
+    IFCONST ROOMTAB_SLICE
+        include "cart_rooms.inc"        ; the table of rooms here, out of the fixed slice (make test-roomtab)
+    ENDIF
 
         org SL_SQUARES * $800
         rorg $F000

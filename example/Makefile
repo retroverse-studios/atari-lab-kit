@@ -27,10 +27,17 @@ $(GEN)/squares.inc: $(KIT)/tools/make_squares.py
 
 # The ROM must be exactly SLICES x 2K.
 $(ROM): $(SRC) $(TABLES)
-	dasm src/main.asm -Isrc -I$(KIT)/src -I$(GEN) -I$(DASM_INC) -f3 -v0 -o$@ -lbuild/$(NAME).lst -sbuild/$(NAME).sym
+	dasm src/main.asm $(DFLAGS) -Isrc -I$(KIT)/src -I$(GEN) -I$(DASM_INC) -f3 -v0 -o$@ -lbuild/$(NAME).lst -sbuild/$(NAME).sym
 	@size=$$(wc -c < $@); want=$$(( $(SLICES) * 2048 )); if [ $$size -ne $$want ]; then echo "FAIL: ROM is $$size bytes, not $$want"; exit 1; fi
 
 test: $(ROM)
 	$(PY) tests/test_example.py
 
-.PHONY: all test
+# The same cartridge with its table of rooms in the menu's slice, out of the
+# fixed slice: KIT.md, "Room for more rooms".
+test-roomtab:
+	rm -f $(ROM)
+	$(MAKE) test DFLAGS=-DROOMTAB_SLICE=0
+	rm -f $(ROM)
+
+.PHONY: all test test-roomtab

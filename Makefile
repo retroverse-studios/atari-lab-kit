@@ -6,6 +6,7 @@ PY := python3
 test:
 	$(PY) tests/test_mul.py
 	$(MAKE) -C example test
+	$(MAKE) -C example test-roomtab
 	sh tests/3e/run.sh
 
 .PHONY: test
