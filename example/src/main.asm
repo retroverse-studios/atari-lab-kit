@@ -44,9 +44,11 @@ ZPEND   = HELLOZP_END           ; the deepest block, for the tests' stack check
         include "cart_rooms.inc"        ; the table of rooms here, out of the fixed slice (make test-roomtab)
     ENDIF
 
+    IFNCONST KIT_NO_MULTIPLY
         org SL_SQUARES * $800
         rorg $F000
-        include "squares.inc"   ; 2K exactly
+        include "squares.inc"   ; 2K exactly: left out with KIT_NO_MULTIPLY (make test-lean)
+    ENDIF
 
         org SL_DATA * $800
         rorg $F000

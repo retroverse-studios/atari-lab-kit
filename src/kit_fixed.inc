@@ -13,6 +13,7 @@ Reset   sei
 .clr    sta 0,x                 ; the TIA and the RAM, $FF down to $01
         dex
         bne .clr
+    IFNCONST KIT_NO_MULTIPLY
         lda #>SqLo              ; MulQS's pointers: the high bytes never change
         sta pSL+1
         lda #>SqHi
@@ -21,6 +22,7 @@ Reset   sei
         sta pDL+1
         lda #>NgHi
         sta pDH+1
+    ENDIF
         lda #6                  ; three copies of each sprite, 32 dots apart
         sta NUSIZ0
         sta NUSIZ1
