@@ -152,6 +152,14 @@ HiGo    ldx #ENABL
 ; put. The bottom line's last cycle is the top line's first: no WSYNC.
       IF (<*) > $98             ; the loop must not cross a page: a taken branch
         jmp .s                  ; across one costs a cycle, and every cycle counts
+        IF (<*) <= $100 - 32    ; the gap holds the picture's tables, if they fit
+KIT_GAP = 1
+ColWLo  .byte <(COL0+WOFF),<(COL1+WOFF),<(COL2+WOFF),<(COL3+WOFF),<(COL4+WOFF),<(COL5+WOFF)
+        .byte <(COL6+WOFF),<(COL7+WOFF),<(COL8+WOFF),<(COL9+WOFF),<(COL10+WOFF),<(COL11+WOFF)
+ColWHi  .byte >(COL0+WOFF),>(COL1+WOFF),>(COL2+WOFF),>(COL3+WOFF),>(COL4+WOFF),>(COL5+WOFF)
+        .byte >(COL6+WOFF),>(COL7+WOFF),>(COL8+WOFF),>(COL9+WOFF),>(COL10+WOFF),>(COL11+WOFF)
+BitMask .byte $80,$40,$20,$10,$08,$04,$02,$01
+        ENDIF
         ALIGN 256
       ENDIF
 .s      sta WSYNC
@@ -344,10 +352,12 @@ COL10   = $F300+81
 COL11   = $F300+162
 WOFF    = $400                  ; add to write
 
+    IFNCONST KIT_GAP
 ColWLo  .byte <(COL0+WOFF),<(COL1+WOFF),<(COL2+WOFF),<(COL3+WOFF),<(COL4+WOFF),<(COL5+WOFF)
         .byte <(COL6+WOFF),<(COL7+WOFF),<(COL8+WOFF),<(COL9+WOFF),<(COL10+WOFF),<(COL11+WOFF)
 ColWHi  .byte >(COL0+WOFF),>(COL1+WOFF),>(COL2+WOFF),>(COL3+WOFF),>(COL4+WOFF),>(COL5+WOFF)
         .byte >(COL6+WOFF),>(COL7+WOFF),>(COL8+WOFF),>(COL9+WOFF),>(COL10+WOFF),>(COL11+WOFF)
+    ENDIF
 
 ; Plot: light the dot at column X (0-95), row Y (0-79).
         SUBROUTINE
@@ -384,7 +394,9 @@ Plot    txa
         sta $3F
         rts
 
+    IFNCONST KIT_GAP
 BitMask .byte $80,$40,$20,$10,$08,$04,$02,$01
+    ENDIF
 
 ; Unplot: put out the dot at column X (0-95), row Y (0-79).
 ; FlipDot: turn it over. A = what it was, 0 off and not 0 on, with Z set

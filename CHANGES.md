@@ -2,6 +2,12 @@
 
 Newest first. Each entry says what a cartridge must do when it copies this kit in.
 
+## 2026-12-01: the scanline loop's gap holds the picture's tables
+
+With scanlines, the scanline kernel's loop must start a fresh page when it would otherwise cross one, and the bytes before it were padding. If 32 bytes or more are free there, `ColWLo`, `ColWHi` and `BitMask` now go in the gap instead of later in the fixed slice. Asked for by Hands-on AI Lab, 18 bytes short for its display switch. `KIT.md`, "Scanlines, not flicker".
+
+A cartridge has nothing to change. Without scanlines, or when the gap is too small, the kit builds byte for byte as before. The tables keep their names, so code that reads them is unchanged.
+
 ## 2026-12-01: FlipDot, beside Plot and Unplot
 
 The kit has `FlipDot`: turn the dot at column X, row Y over, and say what it was (A, and Z set if it was off). `Unplot` now shares its code, so the two cost 9 bytes more than `Unplot` did alone, and `Unplot` takes about 15 cycles more. Asked for by Hands-on AI Lab, which had its own `FlipDot` in its fixed slice and needed the room for a display switch. `KIT.md`, "The picture". The example does not use either; Hands-on AI Lab's tests drive both through eight rooms.
