@@ -70,4 +70,15 @@ test-lean:
 	$(MAKE) test DFLAGS="-DKIT_NO_MULTIPLY -DKIT_NO_CELLS"
 	rm -f $(ROM)
 
-.PHONY: all test test-roomtab test-scanlines test-display-switch test-lean
+# The same cartridge opening on a map, not the menu: KIT.md, "Opening on a
+# map". Its tables and picture come from src/map_spec.py; the test walks it
+# beside the kit's model.
+test-map:
+	rm -f $(ROM)
+	@mkdir -p $(GEN)
+	$(PY) src/map_spec.py $(GEN)
+	$(MAKE) $(ROM) DFLAGS="-DKIT_MAP -DKIT_DISPLAY_SWITCH -DROOMTAB_SLICE=0"
+	$(PY) tests/test_map.py
+	rm -f $(ROM)
+
+.PHONY: all test test-roomtab test-scanlines test-display-switch test-lean test-map

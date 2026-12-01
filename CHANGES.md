@@ -2,6 +2,12 @@
 
 Newest first. Each entry says what a cartridge must do when it copies this kit in.
 
+## 2026-12-01: a cartridge may open on a map (KIT_MAP)
+
+Hands-on AI Lab's map of islands, made the kit's: `src/kit_map.inc` and `kit_map_zp.inc`, its model `tools/map_model.py`, which also writes a cartridge's tables and picture, and `tools/maptest.py`, which walks it beside the model. A cartridge describes its map as a `Spec` in Python: its picture, its regions and rooms, a box round each place. Asked for by Hands-on Algorithms Lab, which opens on it. `KIT.md`, "Opening on a map". The example opens on a map of two regions with `make -C example test-map`.
+
+A cartridge without `KIT_MAP` has nothing to change, and builds byte for byte as before. To open on the map: the steps in `KIT.md`. Hands-on AI Lab's own map has its own `MapKeep` and `FarRd` in its fixed slice, which must come out when it moves to the kit's; the kit's keeps two bytes of mark, not one, and nine bytes in all where it kept eight. Its walker is its boat.
+
 ## 2026-12-01: the scanline loop's gap holds the picture's tables
 
 With scanlines, the scanline kernel's loop must start a fresh page when it would otherwise cross one, and the bytes before it were padding. If 32 bytes or more are free there, `ColWLo`, `ColWHi` and `BitMask` now go in the gap instead of later in the fixed slice. Asked for by Hands-on AI Lab, 18 bytes short for its display switch. `KIT.md`, "Scanlines, not flicker".
