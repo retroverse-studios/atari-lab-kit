@@ -25,6 +25,20 @@ Sizes: `SLICES` × 2K. Use 16 or more: the kit's 6507 model takes anything over 
 
 The cartridge keeps its own copy of the kit, so its repository builds by itself. `kit/VERSION` says which kit it has. Never edit `kit/` in place: see "Changing the kit".
 
+## Designing a lab
+
+The rules every lab follows, from Hands-on AI Lab and Michael's AI Toys. They are about the player, not the code, so the kit cannot check them: check them in review.
+
+- **One idea a room.** Written as one sentence at the top of the room's spec: the thing it teaches.
+- **Playable in 90 seconds.** Fire from the help page and something happens at once.
+- **A "wait, what?" moment**, named in the spec: the push or two after which the player sees the idea for themselves.
+- **A spec for every room**, in `docs/rooms/`: the idea, the moment, the screen, the controls, the model, and what it must reproduce.
+- **A model and a test.** The room's rule in Python, in whole numbers, and a test that drives the room by joystick and matches it dot for dot ("Testing", below).
+- **Name a room for what the player sees.** "Ball on a slope", not "Gradient descent"; the term goes in its help page and its spec.
+- **Open on a map, not a list.** A lab opens on a map of its themes: a boat sails between islands, each island a theme holding four to seven rooms, and fire on an island lists its rooms on one screen. A list shows its top and its bottom, and the rooms in its middle go unfound. The map also tells the player what kind of thing a room is before they open it. With it: rooms already visited are marked, a whirlpool goes to one not yet seen, a harbour lists every room A to Z for a teacher, and a lighthouse holds the settings. The islands are the lab's own: decide them with Michael and record them in its decision log.
+
+Hands-on AI Lab is building the first map (its decision 52, `docs/rooms/the-map.md`). Once it works it comes into the kit, and this section will say how a cartridge gives it its islands. Until then the kit's menu (`kit_menu.inc`) is what a cartridge has.
+
 ## What the cartridge provides
 
 | File | What |

@@ -2,6 +2,12 @@
 
 Newest first. Each entry says what a cartridge must do when it copies this kit in.
 
+## 2026-12-01: designing a lab, and a lab opens on a map
+
+`KIT.md` has a new section, "Designing a lab": the rules every lab follows (one idea a room, 90 seconds, a "wait, what?" moment, a spec, a model and a test, rooms named for what the player sees), and a new one from Michael: a lab opens on a map of its themes, islands of rooms, not on a list. Hands-on AI Lab is building the first map; the kit will have it after that.
+
+A cartridge has nothing to change yet. Each lab should choose its islands with Michael.
+
 ## 2026-11-30: the multiply and the shaded squares may be left out
 
 A cartridge may define `KIT_NO_MULTIPLY`, and the multiply is left out of the fixed slice and needs no `SL_SQUARES` slice, or `KIT_NO_CELLS`, and `DrawCell` and its table of shades are left out. Asked for by Hands-on Algorithms Lab, which uses neither and needed the fixed slice for both kernels and a display switch. `KIT.md`, "Room for more rooms". Tested by `make -C example test-lean`.
