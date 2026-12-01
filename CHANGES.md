@@ -2,6 +2,10 @@
 
 Newest first. Each entry says what a cartridge must do when it copies this kit in.
 
+## 2026-12-01: a cartridge may keep SELECT for its rooms (KIT_KEEP_SELECT)
+
+SELECT from any room went back to the menu, always. A cartridge that defines `KIT_KEEP_SELECT` now keeps SELECT for its rooms: the kit leaves it in `btnNew` (bit 1) and does nothing else, and each room decides, going to the menu included. Collateral asked for it: its spec has SELECT step through the chart's colourings. Without the flag the kit builds byte for byte as before; with it the fixed slice is 12 bytes smaller. Nothing to change in a cartridge that does not define it.
+
 ## 2026-12-01: the browser player's page, controls beside the picture
 
 `templates/play/` had the emulator and no page, so each lab wrote its own. It now has `index.html`: the picture with a panel to its right holding the keys, the console's switches (SELECT, RESET, FULL SCREEN) and a line or two on the lab, the panel going under the picture on a phone. It is Hands-on AI Lab's player, laid out as Wake Diver's is. `KIT.md` makes it a rule of design. A cartridge with its own player may keep it, or copy the page in and change the lines marked CHANGE: its title, its ROM, and what the keys do. Keep the page's background off pure black, so `check_page.py` finds the picture.

@@ -134,6 +134,8 @@ Set by the kit each frame before the first call to a room's work:
 
 SELECT always goes back to the menu: the kit does that. A room moves to another room by storing its number in `nextroom`.
 
+A cartridge that defines `KIT_KEEP_SELECT` keeps SELECT for its rooms instead: the kit no longer goes back to the menu, and each room reads SELECT in `btnNew` (bit 1) and does what it likes with it, going to the menu included. Collateral asked for it, for a chart whose SELECT steps through its colourings, as its spec has it. Without the flag the kit builds byte for byte as before.
+
 The lab's convention, which a room is free to break when it has a reason: fire runs and pauses; while paused, left and right choose a knob and up and down change it; while running, the stick moves the room's cursor; RESET starts the room's subject again.
 
 ## The picture
