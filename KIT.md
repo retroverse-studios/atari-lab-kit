@@ -123,6 +123,7 @@ The lab's convention, which a room is free to break when it has a reason: fire r
 |---|---|
 | `Plot` | Light the dot at column X, row Y |
 | `Unplot` | Put it out |
+| `FlipDot` | Turn it over. A = what it was: 0 off, not 0 on, and Z set if it was off |
 | `ClearCol` | Clear rows 0 to 63 of column X (0 to 11, 8 dots each). 14 ticks |
 | `DrawCell` | Shade the 8 by 8 square at column X (0 to 11), row Y (0 to 7) to level A, 0 to 16 |
 | `SetCursor` | Put the cursor (white, 2 dots wide) at column A, row Y. Takes 3 scanlines |

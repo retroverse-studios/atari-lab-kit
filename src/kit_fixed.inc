@@ -387,8 +387,15 @@ Plot    txa
 BitMask .byte $80,$40,$20,$10,$08,$04,$02,$01
 
 ; Unplot: put out the dot at column X (0-95), row Y (0-79).
+; FlipDot: turn it over. A = what it was, 0 off and not 0 on, with Z set
+; if it was off. Both use g1 and wp, as Plot does, and FlipDot three bytes
+; of stack. Plot keeps a copy of their first part, for speed.
         SUBROUTINE
-Unplot  txa
+Unplot  lda #0
+        beq .go
+FlipDot lda #1
+.go     pha                     ; which
+        txa
         and #7
         sta g1
         txa
@@ -409,10 +416,21 @@ Unplot  txa
         lda #RAM_PIC
         sta $3E
         ldx g1
+        pla
+        bne .flip
         lda BitMask,x
         eor #$FF
         and (wp),y
-        tax
+        jmp .put
+.flip   lda (wp),y
+        pha                     ; as it was
+        eor BitMask,x
+        jsr .put
+        ldx g1
+        pla
+        and BitMask,x
+        rts
+.put    tax
         lda wp+1
         ora #$04                ; the write port
         sta wp+1

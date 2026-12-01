@@ -2,6 +2,12 @@
 
 Newest first. Each entry says what a cartridge must do when it copies this kit in.
 
+## 2026-12-01: FlipDot, beside Plot and Unplot
+
+The kit has `FlipDot`: turn the dot at column X, row Y over, and say what it was (A, and Z set if it was off). `Unplot` now shares its code, so the two cost 9 bytes more than `Unplot` did alone, and `Unplot` takes about 15 cycles more. Asked for by Hands-on AI Lab, which had its own `FlipDot` in its fixed slice and needed the room for a display switch. `KIT.md`, "The picture". The example does not use either; Hands-on AI Lab's tests drive both through eight rooms.
+
+A cartridge with its own `FlipDot` must take it out, or rename it, before copying this kit in. A unit of work that calls `Unplot` many times should be measured again.
+
 ## 2026-12-01: MulSA may be left out
 
 A cartridge may define `KIT_NO_MULSA`, and `MulSA`, the slow multiply without tables, is left out of the fixed slice: 43 bytes. Asked for by Hands-on AI Lab, which never calls it and needed the fixed slice for both kernels and a display switch. `KIT.md`, "Room for more rooms". Tested by `make -C example test-roomtab`, which now defines it too, and `tests/test_mul.py` still checks `MulSA` itself.
