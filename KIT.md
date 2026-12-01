@@ -97,7 +97,7 @@ ROOMTAB_SLICE   = SL_MENU
 
 Then a room costs no fixed slice at all. The kit reads the table with that slice in the window, a few cycles more at a room's start, at each call of its work, and just before the picture. Anything of the cartridge's own that reads `RoomSlice` must put `ROOMTAB_SLICE` in the window first. `make -C example test-roomtab` builds the example this way and runs its test.
 
-**Leaving out what a cartridge does not use.** Two parts of the fixed slice are there for Hands-on AI Lab and may be of no use to another cartridge: the multiply (`MulSA`, `MulQS`, `MulSSigned`, about 160 bytes) and `DrawCell` with its table of shades (about 150). Define `KIT_NO_MULTIPLY` and the multiply is left out, and the cartridge needs no `SL_SQUARES` slice and no `squares.inc`. Define `KIT_NO_CELLS` and `DrawCell` and its table are left out. Without them the kit builds byte for byte as before. `make -C example test-lean` builds the example with both and runs its test.
+**Leaving out what a cartridge does not use.** Two parts of the fixed slice are there for Hands-on AI Lab and may be of no use to another cartridge: the multiply (`MulSA`, `MulQS`, `MulSSigned`, about 160 bytes) and `DrawCell` with its table of shades (about 150). Define `KIT_NO_MULTIPLY` and the multiply is left out, and the cartridge needs no `SL_SQUARES` slice and no `squares.inc`. Define `KIT_NO_CELLS` and `DrawCell` and its table are left out. Without them the kit builds byte for byte as before. `make -C example test-lean` builds the example with both and runs its test. A cartridge that uses the multiply but never `MulSA`, the slow one, may define `KIT_NO_MULSA` and save its 43 bytes; `MulQS` does not need it.
 
 ## The controls
 

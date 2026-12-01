@@ -34,10 +34,10 @@ test: $(ROM)
 	$(PY) tests/test_example.py
 
 # The same cartridge with its table of rooms in the menu's slice, out of the
-# fixed slice: KIT.md, "Room for more rooms".
+# fixed slice, and without MulSA: KIT.md, "Room for more rooms".
 test-roomtab:
 	rm -f $(ROM)
-	$(MAKE) test DFLAGS=-DROOMTAB_SLICE=0
+	$(MAKE) test DFLAGS="-DROOMTAB_SLICE=0 -DKIT_NO_MULSA"
 	rm -f $(ROM)
 
 # The same cartridge with the scanline picture, which does not flicker:

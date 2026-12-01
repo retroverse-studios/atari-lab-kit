@@ -2,6 +2,12 @@
 
 Newest first. Each entry says what a cartridge must do when it copies this kit in.
 
+## 2026-12-01: MulSA may be left out
+
+A cartridge may define `KIT_NO_MULSA`, and `MulSA`, the slow multiply without tables, is left out of the fixed slice: 43 bytes. Asked for by Hands-on AI Lab, which never calls it and needed the fixed slice for both kernels and a display switch. `KIT.md`, "Room for more rooms". Tested by `make -C example test-roomtab`, which now defines it too, and `tests/test_mul.py` still checks `MulSA` itself.
+
+A cartridge has nothing to change: without it the kit builds byte for byte as before.
+
 ## 2026-12-01: designing a lab, and a lab opens on a map
 
 `KIT.md` has a new section, "Designing a lab": the rules every lab follows (one idea a room, 90 seconds, a "wait, what?" moment, a spec, a model and a test, rooms named for what the player sees), and a new one from Michael: a lab opens on a map of its themes, islands of rooms, not on a list. Hands-on AI Lab is building the first map; the kit will have it after that.
