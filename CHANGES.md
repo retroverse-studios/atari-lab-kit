@@ -2,6 +2,10 @@
 
 Newest first. Each entry says what a cartridge must do when it copies this kit in.
 
+## 2026-12-01: the browser player's page, controls beside the picture
+
+`templates/play/` had the emulator and no page, so each lab wrote its own. It now has `index.html`: the picture with a panel to its right holding the keys, the console's switches (SELECT, RESET, FULL SCREEN) and a line or two on the lab, the panel going under the picture on a phone. It is Hands-on AI Lab's player, laid out as Wake Diver's is. `KIT.md` makes it a rule of design. A cartridge with its own player may keep it, or copy the page in and change the lines marked CHANGE: its title, its ROM, and what the keys do. Keep the page's background off pure black, so `check_page.py` finds the picture.
+
 ## 2026-12-01: check_page.py finds the picture wherever the player puts it
 
 `tools/check_page.py` cut the emulator's picture out of its screenshot where the first players drew it, centred with the switches under it. Hands-on AI Lab's player now has its controls in a panel beside the picture, as Wake Diver's does, and the cut took in the panel's grey text, so the green check failed with the cartridge working. The picture is now found as the box of black pixels: the page round it is dark blue, never black. It passes with either layout. Nothing to change in a cartridge.

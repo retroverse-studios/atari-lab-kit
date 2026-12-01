@@ -20,7 +20,7 @@ Sizes: `SLICES` × 2K. Use 16 or more: the kit's 6507 model takes anything over 
 
 1. Copy `example/` to a new folder beside the kit.
 2. Copy the kit in: `python3 ../atari-lab-kit/tools/vendor.py .` makes `kit/`. In the Makefile set `KIT := kit`.
-3. Copy `templates/play/` in for the browser player, if wanted.
+3. Copy `templates/play/` in as `play/` for the browser player, if wanted, and change the lines in `play/index.html` marked CHANGE: its title, its ROM, and what the keys do.
 4. `make` and `make test`.
 
 The cartridge keeps its own copy of the kit, so its repository builds by itself. `kit/VERSION` says which kit it has. Never edit `kit/` in place: see "Changing the kit".
@@ -36,6 +36,8 @@ The rules every lab follows, from Hands-on AI Lab and Michael's AI Toys. They ar
 - **A model and a test.** The room's rule in Python, in whole numbers, and a test that drives the room by joystick and matches it dot for dot ("Testing", below).
 - **Name a room for what the player sees.** "Ball on a slope", not "Gradient descent"; the term goes in its help page and its spec.
 - **Open on a map, not a list.** A lab opens on a map of its themes: a boat sails between islands, each island a theme holding four to seven rooms, and fire on an island lists its rooms on one screen. A list shows its top and its bottom, and the rooms in its middle go unfound. The map also tells the player what kind of thing a room is before they open it. With it: rooms already visited are marked, a whirlpool goes to one not yet seen, a harbour lists every room A to Z for a teacher, and a lighthouse holds the settings. The islands are the lab's own: decide them with Michael and record them in its decision log.
+
+- **The player's controls beside the picture.** In the browser player the keys, the console's switches and a line or two on the lab sit in a panel to the right of the picture, where a player looks for them; on a phone the panel goes under it. `templates/play/index.html` has this layout, from Wake Diver's player and Hands-on AI Lab's.
 
 The kit has the map: "Opening on a map", below. Hands-on AI Lab built the first one (its decision 52, `docs/rooms/the-map.md`), and the kit's is that map with each lab's picture and regions given to it. A cartridge without it opens on the kit's menu (`kit_menu.inc`).
 

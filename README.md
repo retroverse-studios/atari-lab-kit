@@ -20,7 +20,7 @@ No processor in the cartridge: the console's 6507 does every sum. The cartridge 
 | `tools/` | `vcs.py`, a cycle-exact 6507 with the 3E cartridge; `labtest.py`, for driving a cartridge in tests; `run_rom.py`, a frame-by-frame runner and profiler; `map_model.py` and `maptest.py`, the map's model, table writer and test; table generators; `vendor.py`, which copies the kit into a cartridge; `check_page.py`, for the browser player |
 | `tests/` | The multiply, and the 3E format in two emulators |
 | `example/` | The example cartridge |
-| `templates/play/` | The browser player: Stellerator, from 6502.ts, by Christian Speckner, under its own licence |
+| `templates/play/` | The browser player: a page with the controls beside the picture, and Stellerator, from 6502.ts, by Christian Speckner, under its own licence |
 
 ## Check it
 
