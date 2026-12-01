@@ -2,6 +2,10 @@
 
 Newest first. Each entry says what a cartridge must do when it copies this kit in.
 
+## 2026-12-01: check_page.py finds the picture wherever the player puts it
+
+`tools/check_page.py` cut the emulator's picture out of its screenshot where the first players drew it, centred with the switches under it. Hands-on AI Lab's player now has its controls in a panel beside the picture, as Wake Diver's does, and the cut took in the panel's grey text, so the green check failed with the cartridge working. The picture is now found as the box of black pixels: the page round it is dark blue, never black. It passes with either layout. Nothing to change in a cartridge.
+
 ## 2026-12-01: a cartridge may open on a map (KIT_MAP)
 
 Hands-on AI Lab's map of islands, made the kit's: `src/kit_map.inc` and `kit_map_zp.inc`, its model `tools/map_model.py`, which also writes a cartridge's tables and picture, and `tools/maptest.py`, which walks it beside the model. A cartridge describes its map as a `Spec` in Python: its picture, its regions and rooms, a box round each place. Asked for by Hands-on Algorithms Lab, which opens on it. `KIT.md`, "Opening on a map". The example opens on a map of two regions with `make -C example test-map`.
