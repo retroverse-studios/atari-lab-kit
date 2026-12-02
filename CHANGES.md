@@ -2,6 +2,12 @@
 
 Newest first. Each entry says what a cartridge must do when it copies this kit in.
 
+## 2026-12-02: the dots and the help pages may be left out (KIT_NO_DOTS, KIT_NO_HELP)
+
+A cartridge may define `KIT_NO_DOTS`, and `Plot`, `Unplot`, `FlipDot` and `ClearCol` are left out of the fixed slice: about 165 bytes. It may define `KIT_NO_HELP`, and `HelpStep` and its table are left out, about 57 bytes, and it needs no `HelpLo` or `HelpHi`. Asked for by Please Go On, which draws only text and whole pictures, and needed 160 bytes of the fixed slice for a font of 96 characters. `KIT.md`, "Room for more rooms". The map plots dots, so `KIT_MAP` with `KIT_NO_DOTS` stops the build. The example uses all of them, so no test of the example defines either; Please Go On builds with both and runs its tests.
+
+A cartridge has nothing to change: without them the kit builds byte for byte as before.
+
 ## 2026-12-01: a cartridge may keep SELECT for its rooms (KIT_KEEP_SELECT)
 
 SELECT from any room went back to the menu, always. A cartridge that defines `KIT_KEEP_SELECT` now keeps SELECT for its rooms: the kit leaves it in `btnNew` (bit 1) and does nothing else, and each room decides, going to the menu included. Collateral asked for it: its spec has SELECT step through the chart's colourings. Without the flag the kit builds byte for byte as before; with it the fixed slice is 12 bytes smaller. Nothing to change in a cartridge that does not define it.

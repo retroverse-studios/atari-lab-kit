@@ -362,6 +362,15 @@ ColWHi  .byte >(COL0+WOFF),>(COL1+WOFF),>(COL2+WOFF),>(COL3+WOFF),>(COL4+WOFF),>
         .byte >(COL6+WOFF),>(COL7+WOFF),>(COL8+WOFF),>(COL9+WOFF),>(COL10+WOFF),>(COL11+WOFF)
     ENDIF
 
+; The dots: Plot, Unplot, FlipDot and ClearCol, about 165 bytes. Left out
+; with KIT_NO_DOTS, by a cartridge that draws its picture some other way.
+    IFCONST KIT_NO_DOTS
+      IFCONST KIT_MAP
+        ECHO "the map plots dots: KIT_MAP needs the dots, so not KIT_NO_DOTS"
+        ERR
+      ENDIF
+    ENDIF
+    IFNCONST KIT_NO_DOTS
 ; Plot: light the dot at column X (0-95), row Y (0-79).
         SUBROUTINE
 Plot    txa
@@ -396,11 +405,13 @@ Plot    txa
         lda curslice
         sta $3F
         rts
+    ENDIF
 
     IFNCONST KIT_GAP
 BitMask .byte $80,$40,$20,$10,$08,$04,$02,$01
     ENDIF
 
+    IFNCONST KIT_NO_DOTS
 ; Unplot: put out the dot at column X (0-95), row Y (0-79).
 ; FlipDot: turn it over. A = what it was, 0 off and not 0 on, with Z set
 ; if it was off. Both use g1 and wp, as Plot does, and FlipDot three bytes
@@ -474,6 +485,7 @@ ClearCol
         lda curslice
         sta $3F
         rts
+    ENDIF
 
 ; SetCursor: the cursor to column A (0-94), row Y (0-79). Takes three
 ; scanlines, and must be called with the picture off: any room's work is.
@@ -526,7 +538,9 @@ PosObject
 
 ; HelpStep: draw half line A (0-13) of help page X: line A / 2, its left
 ; half first. A page is seven rows, then seven lines of 24 characters, in
-; the data slice. The room counts the half lines and stops at 14.
+; the data slice. The room counts the half lines and stops at 14. Left out
+; with KIT_NO_HELP, and then a cartridge needs no HelpLo or HelpHi.
+    IFNCONST KIT_NO_HELP
         SUBROUTINE
 HelpStep
         lsr                     ; the line. Carry: the right half
@@ -562,6 +576,7 @@ HelpStep
         rts
 
 HelpOff .byte 7, 31, 55, 79, 103, 127, 151
+    ENDIF
 
 ; DrawStr: tlen characters (even) from tptr, at column tcol (even) and
 ; picture row trow. Each line of characters is 5 rows and a blank row under
