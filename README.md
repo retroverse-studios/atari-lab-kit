@@ -32,4 +32,4 @@ make test
 
 ## Credits
 
-The 96 by 80 picture, its cursor and the 6507 model come from [B3/S23](https://github.com/retroverse-studios/b3s23), Conway's Game of Life for the 2600. Michael Borck sets the direction and decides. The code and documents were written with Claude, an AI model made by Anthropic, working in Claude Code, and are checked by the tests beside them. MIT licence.
+The 96 by 80 picture, its cursor and the 6507 model come from [B3/S23](https://github.com/retroverse-studios/b3s23), Conway's Game of Life for the 2600. Michael Borck sets the direction and decides. The code and documents were written with generative AI, and are checked by the tests beside them. MIT licence.
