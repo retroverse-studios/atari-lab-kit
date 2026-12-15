@@ -29,6 +29,8 @@ The cartridge keeps its own copy of the kit, so its repository builds by itself.
 
 The rules every lab follows, from Hands-on AI Lab and Michael's AI Toys. They are about the player, not the code, so the kit cannot check them: check them in review.
 
+For game design beyond labs (open worlds, genre cards, the playtest kit, the provenance card), read the book *Design the Game, Direct the AI* at `books/design-the-game-direct-ai/` (on this machine, `/Volumes/Crucial X9/Projects/books/design-the-game-direct-ai/`). Its notebook is `retroverse/atari-game-design/`. Start a game's brief from the matching genre card in the book's Appendix A.
+
 - **One idea a room.** Written as one sentence at the top of the room's spec: the thing it teaches.
 - **Playable in 90 seconds.** Fire from the help page and something happens at once.
 - **A "wait, what?" moment**, named in the spec: the push or two after which the player sees the idea for themselves.
